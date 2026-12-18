@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Чаты</h1>
+{% for m in meetings %}
+  <a class="card person" href="{% url 'lessons:chat' m.id %}">
+    {% include "_avatar.html" with s=m.partner %}
+    <div class="info">
+      <b>{{ m.partner.name }}</b>
+      <span class="muted">{% if m.last %}{{ m.last }}{% else %}{% for l in m.lessons.all %}{{ l.subject }}{% if not forloop.last %} ⇄ {% endif %}{% endfor %} · {{ m.get_status_display }}{% endif %}</span>
+    </div>
+    {% if m.new_request %}<span class="badge new">заявка</span>{% endif %}
+  </a>
+{% empty %}
+  <p class="muted center">Чатов пока нет. Найди пару во второй вкладке, и тут появится чат.</p>
+{% endfor %}
+{% endblock %}
