@@ -15,12 +15,10 @@
       <path d="M5-60C10-72 26-74 32-68C26-58 12-56 5-60Z" fill="#0B5D33"/>
     </symbol>
   </defs>
-  <g transform="rotate(-14 100 112)">
-    <path d="M18 112A82 24 0 0 1 182 112" stroke="#0B5D33" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>
-  </g>
   <use href="#pear" x="38" y="38" width="80" height="125" fill="url(#g1)"/>
   <use href="#pear" x="92" y="62" width="64" height="100" fill="url(#g2)"/>
-  <g transform="rotate(-14 100 112)">
-    <path d="M182 112A82 24 0 0 1 18 112" stroke="#0B5D33" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- не кольцо, а след ветерка: тонкий в начале, толстый посередине, обрывается -->
+  <g transform="translate(100 114) rotate(-14)" fill="#0B5D33">
+    <path d="M-80 -6A82 28 0 0 0 84 -6A82 16 0 0 1-80 -6Z"/>
   </g>
 </svg>

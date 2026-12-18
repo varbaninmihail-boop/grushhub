@@ -1,5 +1,5 @@
 // Service worker: запоминаем открытые страницы, чтобы без интернета хоть что-то показывалось
-const CACHE = 'grushhub-v1'
+const CACHE = 'grushhub-v2'
 const FILES = ['/static/css/app.css', '/static/js/splash.js', '/static/img/logo.svg', '/static/img/icon-192.png']
 
 self.addEventListener('install', event => {
