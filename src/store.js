@@ -91,3 +91,13 @@ export function resetAll() {
     .filter(k => k.startsWith('p2p_'))
     .forEach(k => localStorage.removeItem(k))
 }
+
+// --- онлайн-комната: таймер, заметки, задачи ---
+
+export function getRoom(meetingId) {
+  return load('p2p_room_' + meetingId, { notes: '', tasks: [], timerLeft: 25 * 60, timerEnd: null })
+}
+
+export function saveRoom(meetingId, room) {
+  save('p2p_room_' + meetingId, room)
+}

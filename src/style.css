@@ -277,3 +277,22 @@ textarea {
   height: 100%;
   background: var(--green);
 }
+
+/* комната */
+.timer {
+  text-align: center;
+}
+
+.timer .time {
+  font-size: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer .row {
+  justify-content: center;
+}
+
+#task-form .row select {
+  flex: 1;
+}
