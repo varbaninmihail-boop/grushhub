@@ -165,18 +165,16 @@ textarea { min-height: 90px; }
 
 /* --- заставка --- */
 .splash {
-  display: none; position: fixed; inset: 0; z-index: 100;
-  background: #fff; flex-direction: column; align-items: center; justify-content: center;
-  transition: opacity .5s;
+  display: none; position: fixed; inset: 0; z-index: 100; cursor: pointer;
+  background: radial-gradient(circle at 50% 45%, #F3FBEF, #fff 70%);
+  flex-direction: column; align-items: center; justify-content: center;
 }
 .splash-on .splash { display: flex; }
 .splash-on body { overflow: hidden; }
-.splash.hide { opacity: 0; }
-.splash-pears { width: min(80vw, 340px); }
-.splash-name { font-size: 28px; font-weight: 700; color: var(--dark); margin-top: 6px; }
+.splash-pears { width: min(80vw, 340px); overflow: visible; }
+.splash-name { font-size: 30px; font-weight: 800; letter-spacing: -.5px; color: var(--dark); margin-top: 4px; }
+.splash-name span { display: inline-block; opacity: 0; }
 .splash-tap { margin-top: 24px; border: 0; background: var(--lime); padding: 12px 22px; border-radius: 20px; font-size: 16px; animation: pulse 1.2s infinite; }
-.bite { transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform .12s; }
-.bitten .bite { transform: scale(1); }
 @keyframes pulse { 50% { transform: scale(1.06); } }
 
 @media (prefers-reduced-motion: reduce) {
