@@ -3,6 +3,7 @@ import { getUser } from './store.js'
 import { loginScreen } from './screens/login.js'
 import { matchScreen } from './screens/match.js'
 import { requestScreen } from './screens/request.js'
+import { meetingsScreen } from './screens/meetings.js'
 
 const app = document.getElementById('app')
 const nav = document.getElementById('nav')
@@ -13,6 +14,7 @@ const screens = {
   login: loginScreen,
   match: matchScreen,
   request: requestScreen,
+  meetings: meetingsScreen,
 }
 
 function render() {

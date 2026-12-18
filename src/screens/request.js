@@ -94,7 +94,7 @@ export function requestScreen(app, id) {
       status: 'wait',
     })
     saveMeetings(meetings)
-    addPoints(me.id, 5, 'Отправил заявку')
+    addPoints(me.id, 5, 'Заявка на занятие')
 
     location.hash = '#/meetings'
   })
