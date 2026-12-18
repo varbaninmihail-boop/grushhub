@@ -1,6 +1,8 @@
 import './style.css'
 import { getUser } from './store.js'
 import { loginScreen } from './screens/login.js'
+import { matchScreen } from './screens/match.js'
+import { requestScreen } from './screens/request.js'
 
 const app = document.getElementById('app')
 const nav = document.getElementById('nav')
@@ -9,6 +11,8 @@ const meLink = document.getElementById('me')
 // адрес вида #/room/12 -> экран room, параметр 12
 const screens = {
   login: loginScreen,
+  match: matchScreen,
+  request: requestScreen,
 }
 
 function render() {
