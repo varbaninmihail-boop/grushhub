@@ -1,4 +1,4 @@
-import { getUser, findStudent, getMeetings, updateMeeting, addPoints, esc } from '../store.js'
+import { getUser, findStudent, getMeetings, updateMeeting, addPoints, getReviews, esc } from '../store.js'
 
 function nameOf(id, me) {
   return id === me.id ? 'ты' : esc(findStudent(id).name)
@@ -45,6 +45,7 @@ export function meetingsScreen(app) {
   const outgoing = mine.filter(m => m.status === 'wait' && m.from === me.id)
   const planned = mine.filter(m => m.status === 'ok')
   const done = mine.filter(m => m.status === 'done')
+  const reviewed = getReviews().filter(r => r.author === me.id).map(r => r.meetingId)
 
   let html = '<h1>Встречи</h1>'
 
@@ -78,7 +79,11 @@ export function meetingsScreen(app) {
 
   if (done.length) {
     html += '<h2>Прошедшие</h2>'
-    html += done.map(m => meetingCard(m, me, '')).join('')
+    html += done
+      .map(m => meetingCard(m, me, reviewed.includes(m.id)
+        ? '<span class="badge">отзыв оставлен</span>'
+        : `<a class="btn" href="#/review/${m.id}">Оставить отзыв</a>`))
+      .join('')
   }
 
   app.innerHTML = html
@@ -98,6 +103,8 @@ export function meetingsScreen(app) {
     }
     if (btn.dataset.action === 'done') {
       finishMeeting(m)
+      location.hash = '#/review/' + m.id
+      return
     }
 
     meetingsScreen(app)

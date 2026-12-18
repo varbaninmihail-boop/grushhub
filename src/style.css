@@ -296,3 +296,28 @@ textarea {
 #task-form .row select {
   flex: 1;
 }
+
+/* отзывы */
+.stars button {
+  font-size: 32px;
+  padding: 2px 6px;
+  background: none;
+  color: #ced4da;
+}
+
+.stars button.on {
+  color: #fab005;
+}
+
+.tag-btn {
+  background: #f1f3f5;
+  color: #495057;
+  padding: 8px 12px;
+  margin: 0 6px 6px 0;
+  font-size: 14px;
+}
+
+.tag-btn.on {
+  background: var(--accent);
+  color: #fff;
+}

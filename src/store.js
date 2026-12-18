@@ -101,3 +101,47 @@ export function getRoom(meetingId) {
 export function saveRoom(meetingId, room) {
   save('p2p_room_' + meetingId, room)
 }
+
+// --- отзывы ---
+
+export const REVIEW_TAGS = [
+  'Понятно объясняет',
+  'Терпеливый',
+  'Много примеров',
+  'Пунктуальный',
+  'Хорошо готовится',
+  'Дружелюбный',
+  'Мотивирует',
+]
+
+export function getReviews() {
+  return load('p2p_reviews', [])
+}
+
+export function addReview(review) {
+  const list = getReviews()
+  list.push({ ...review, date: Date.now() })
+  save('p2p_reviews', list)
+}
+
+export function reviewsAbout(studentId) {
+  return getReviews().filter(r => r.about === studentId)
+}
+
+// самые частые теги — их видно на карточке в подборе
+export function topTags(studentId, count = 3) {
+  const counter = {}
+  for (const r of reviewsAbout(studentId)) {
+    for (const tag of r.tags) counter[tag] = (counter[tag] || 0) + 1
+  }
+  return Object.entries(counter)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, count)
+    .map(([tag, n]) => ({ tag, n }))
+}
+
+export function averageStars(studentId) {
+  const list = reviewsAbout(studentId)
+  if (!list.length) return null
+  return (list.reduce((sum, r) => sum + r.stars, 0) / list.length).toFixed(1)
+}

@@ -6,6 +6,7 @@ import { requestScreen } from './screens/request.js'
 import { meetingsScreen } from './screens/meetings.js'
 import { profileScreen } from './screens/profile.js'
 import { roomScreen } from './screens/room.js'
+import { reviewScreen } from './screens/review.js'
 
 const app = document.getElementById('app')
 const nav = document.getElementById('nav')
@@ -19,6 +20,7 @@ const screens = {
   meetings: meetingsScreen,
   profile: profileScreen,
   room: roomScreen,
+  review: reviewScreen,
 }
 
 function render() {

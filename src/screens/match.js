@@ -1,4 +1,4 @@
-import { students, getUser, getMeetings, esc } from '../store.js'
+import { students, getUser, getMeetings, topTags, averageStars, esc } from '../store.js'
 import { findMatches } from '../match.js'
 
 // темы, с которыми кандидат может помочь именно мне
@@ -7,6 +7,16 @@ function helpTopics(student, subjects) {
     .filter(item => subjects.includes(item.subject))
     .map(item => `<b>${esc(item.subject)}</b>: ${esc(item.topic)}`)
     .join('<br>')
+}
+
+// частые теги из отзывов: «Понятно объясняет ×3»
+function tagsLine(id) {
+  const tags = topTags(id)
+  if (!tags.length) return ''
+  return `<div>
+    <span class="muted">По отзывам (${averageStars(id)}★):</span>
+    ${tags.map(t => `<span class="badge tag">${esc(t.tag)} ×${t.n}</span>`).join('')}
+  </div>`
 }
 
 export function matchScreen(app) {
@@ -43,6 +53,7 @@ export function matchScreen(app) {
           <span class="badge">★ ${student.rating}</span>
           <span class="badge">${esc(student.format)}</span>
         </div>
+        ${tagsLine(student.id)}
         <p class="muted">${esc(student.available_days)}</p>
         ${
           busyWith.includes(student.id)
