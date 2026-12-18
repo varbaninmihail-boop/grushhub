@@ -4,6 +4,7 @@ import { loginScreen } from './screens/login.js'
 import { matchScreen } from './screens/match.js'
 import { requestScreen } from './screens/request.js'
 import { meetingsScreen } from './screens/meetings.js'
+import { profileScreen } from './screens/profile.js'
 
 const app = document.getElementById('app')
 const nav = document.getElementById('nav')
@@ -15,6 +16,7 @@ const screens = {
   match: matchScreen,
   request: requestScreen,
   meetings: meetingsScreen,
+  profile: profileScreen,
 }
 
 function render() {
@@ -29,6 +31,7 @@ function render() {
   nav.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.page === page))
 
   window.scrollTo(0, 0)
+  app.onclick = null // обработчик от прошлого экрана больше не нужен
   screens[page](app, param)
 }
 

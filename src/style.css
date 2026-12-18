@@ -264,3 +264,16 @@ textarea {
   display: block;
   color: var(--muted);
 }
+
+.progress {
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  margin: 12px 0 4px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--green);
+}
