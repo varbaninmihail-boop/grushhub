@@ -1,0 +1,188 @@
+/* цвета: зелёный как у Сбера + салатовый из макета */
+:root {
+  --green: #21A038;
+  --dark: #0B5D33;
+  --lime: #D4F57A;
+  --card: #EEF1EF;
+  --text: #1c1f1d;
+  --muted: #7a817c;
+  --red: #e5484d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px 110px;
+}
+
+h1 { font-size: 20px; text-align: center; margin: 6px 0 14px; font-weight: 600; }
+h2 { font-size: 16px; margin: 20px 0 8px; }
+h3 { margin: 0; font-size: 16px; }
+a { color: var(--dark); }
+.muted { color: var(--muted); font-size: 14px; }
+.center { text-align: center; }
+.back { display: inline-block; margin-bottom: 6px; text-decoration: none; }
+
+/* --- карточки --- */
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.card p { margin: 8px 0; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.person { display: flex; gap: 12px; align-items: center; text-decoration: none; color: inherit; }
+.person .info { flex: 1; min-width: 0; }
+.person .info .muted { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me { outline: 2px solid var(--green); }
+
+/* аватар: картинка или первая буква имени */
+.ava {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: #7d837f; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 600; object-fit: cover; flex-shrink: 0;
+}
+.ava.big { width: 110px; height: 110px; font-size: 44px; border: 4px solid var(--lime); }
+
+/* --- переключатели и теги как в макете --- */
+.switch {
+  display: flex; gap: 4px; padding: 4px;
+  background: var(--card); border-radius: 10px; margin-bottom: 8px;
+}
+.switch a {
+  flex: 1; text-align: center; padding: 7px 0; border-radius: 8px;
+  background: #fff; color: var(--text); text-decoration: none; font-size: 14px;
+}
+.switch a.on { background: var(--lime); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.chips input { display: none; }
+.chips span, .badge {
+  display: inline-block; padding: 4px 10px; border-radius: 8px;
+  background: #fff; font-size: 13px;
+}
+.chips input:checked + span { background: var(--lime); }
+.badge { background: #fff; margin: 2px 2px 2px 0; }
+.badge.lime { background: var(--lime); }
+.badge.new { background: var(--green); color: #fff; }
+
+.search-card { position: relative; padding-bottom: 50px; }
+.search-btn {
+  position: absolute; right: 12px; bottom: 12px;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: var(--lime); cursor: pointer;
+}
+.search-btn svg { width: 24px; height: 24px; fill: none; stroke: var(--dark); stroke-width: 2.5; }
+
+.score { font-weight: 700; color: var(--green); font-size: 18px; }
+.place { font-weight: 700; width: 24px; text-align: center; color: var(--muted); }
+.points { font-weight: 700; }
+
+/* --- кнопки и формы --- */
+.btn {
+  display: inline-block; border: 0; border-radius: 10px;
+  padding: 10px 16px; background: var(--green); color: #fff;
+  font-size: 15px; text-decoration: none; cursor: pointer;
+}
+.btn.light { background: var(--lime); color: var(--text); }
+.btn.gray { background: #fff; color: var(--text); }
+.btn.danger { background: var(--red); }
+.btn.wide { width: 100%; text-align: center; margin-top: 12px; }
+
+label { display: block; margin: 12px 0 4px; font-size: 14px; color: var(--muted); }
+label.check { color: var(--text); margin: 6px 0; }
+input[type=text], input[type=password], input[type=number], select, textarea {
+  width: 100%; padding: 10px; font-size: 15px;
+  border: 1px solid #d6dbd8; border-radius: 10px; background: #fff; font-family: inherit;
+}
+textarea { min-height: 90px; }
+.errorlist { color: var(--red); font-size: 13px; padding-left: 18px; margin: 4px 0; }
+.helptext { display: none; }
+.tip { background: #fff7d6; border-radius: 10px; padding: 10px; font-size: 14px; margin: 12px 0; }
+
+/* --- нижняя навигация: белая "таблетка" с салатовым свечением --- */
+.bottom-nav {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: min(440px, calc(100% - 24px));
+  display: flex; justify-content: space-around;
+  background: #fff; border-radius: 30px; padding: 6px;
+  box-shadow: 0 0 18px rgba(170, 230, 60, .55);
+}
+.bottom-nav a {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.bottom-nav a.active { background: var(--lime); box-shadow: 0 0 12px rgba(170, 230, 60, .8); }
+.bottom-nav svg { width: 26px; height: 26px; fill: none; stroke: var(--dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- чат --- */
+.messages { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+.msg { max-width: 80%; padding: 8px 12px; border-radius: 14px; background: var(--card); white-space: pre-wrap; word-wrap: break-word; }
+.msg.mine { align-self: flex-end; background: var(--lime); }
+.msg small { display: block; font-size: 11px; color: var(--muted); }
+.send { display: flex; gap: 8px; position: sticky; bottom: 90px; background: #fff; padding: 6px 0; }
+.send input { flex: 1; }
+
+/* --- профиль --- */
+.profile-head { text-align: center; margin: 10px 0 18px; }
+.ava-wrap { position: relative; display: inline-block; }
+.ava-edit {
+  position: absolute; right: 0; bottom: 4px;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--green); color: #fff; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+  border: 3px solid #fff;
+}
+.progress { height: 10px; background: #fff; border-radius: 5px; overflow: hidden; }
+.progress div { height: 100%; background: var(--green); }
+
+/* --- комната --- */
+.timer { text-align: center; }
+.time { font-size: 48px; font-weight: 700; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.task { display: flex; gap: 10px; align-items: center; }
+.task button { background: none; border: 0; font-size: 22px; cursor: pointer; }
+
+.stars { display: flex; gap: 6px; }
+.stars input { display: none; }
+.stars label { margin: 0; padding: 8px 12px; background: var(--card); border-radius: 10px; color: var(--text); cursor: pointer; }
+.stars input:checked + label { background: var(--lime); }
+
+.toasts { margin-bottom: 10px; }
+.toast { padding: 10px 14px; border-radius: 10px; background: var(--lime); margin-bottom: 6px; font-size: 14px; }
+.toast.error { background: #ffd9d9; }
+
+/* --- заставка --- */
+.splash {
+  display: none; position: fixed; inset: 0; z-index: 100;
+  background: #fff; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity .5s;
+}
+.splash-on .splash { display: flex; }
+.splash-on body { overflow: hidden; }
+.splash.hide { opacity: 0; }
+.splash-pears { width: min(80vw, 340px); }
+.splash-name { font-size: 28px; font-weight: 700; color: var(--dark); margin-top: 6px; }
+.splash-tap { margin-top: 24px; border: 0; background: var(--lime); padding: 12px 22px; border-radius: 20px; font-size: 16px; animation: pulse 1.2s infinite; }
+.bite { transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform .12s; }
+.bitten .bite { transform: scale(1); }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-tap { animation: none; }
+}
+.chips label { display: inline; margin: 0; }
+.timer .row { justify-content: center; margin-bottom: 10px; }
+.card.check { display: flex; gap: 10px; align-items: center; }
+.card.check button { background: none; border: 0; font-size: 22px; cursor: pointer; }

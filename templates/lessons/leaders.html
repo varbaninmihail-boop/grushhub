@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Таблица лидеров</h1>
+
+<div class="switch">
+  {% for key, title in wheres %}<a href="?where={{ key }}&period={{ period }}" class="{% if key == where %}on{% endif %}">{{ title }}</a>{% endfor %}
+</div>
+<div class="switch">
+  {% for key, title in periods %}<a href="?where={{ where }}&period={{ key }}" class="{% if key == period %}on{% endif %}">{{ title }}</a>{% endfor %}
+</div>
+<p class="muted center">Очки дают за заявки, встречи, обмен знаниями и отзывы</p>
+
+{% for s in top %}
+  <div class="card person {% if s.id == me.id %}me{% endif %}">
+    <span class="place">{{ forloop.counter }}</span>
+    {% include "_avatar.html" %}
+    <div class="info">
+      <b>{{ s.name }}{% if s.id == me.id %} (ты){% endif %}</b>
+      <span class="muted">{{ s.grade }} класс, {{ s.school }}</span>
+    </div>
+    <span class="points">{{ s.total }}</span>
+  </div>
+{% empty %}
+  <p class="muted center">Пока никого. Стань первым!</p>
+{% endfor %}
+{% endblock %}

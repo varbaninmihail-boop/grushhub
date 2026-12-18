@@ -1,0 +1,82 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Грушхаб{% endblock %}</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#21A038">
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <!-- заставку показываем один раз за запуск, а не на каждой странице -->
+  <script>if (!sessionStorage.getItem('splash')) document.documentElement.classList.add('splash-on')</script>
+</head>
+<body>
+
+<div class="splash" id="splash">
+  <svg viewBox="-100 -100 200 200" class="splash-pears" aria-hidden="true">
+    <defs>
+      <linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D7F35C"/><stop offset="1" stop-color="#5BC236"/></linearGradient>
+      <linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FE0B0"/><stop offset="1" stop-color="#21A038"/></linearGradient>
+      <g id="spear">
+        <path d="M0-48C-12-48-16-38-16-28C-16-18-36-6-36 18C-36 40-20 52 0 52C20 52 36 40 36 18C36-6 16-18 16-28C16-38 12-48 0-48Z"/>
+        <path d="M0-47Q1-56 5-62" stroke="#0B5D33" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M5-60C10-72 26-74 32-68C26-58 12-56 5-60Z" fill="#0B5D33"/>
+      </g>
+    </defs>
+    <!-- груши летят по орбите, вторая отстаёт на пол-круга. кольца нет, за каждой тянется след-ветерок
+         (штрих по той же орбите, сдвигается синхронно с грушей; pathLength=100 чтобы не считать длину эллипса) -->
+    <g transform="rotate(-14)">
+      <g fill="none" stroke="#0B5D33">
+      <path d="M70 0A70 20 0 1 1-70 0A70 20 0 1 1 70 0" pathLength="100" stroke-width="3" stroke-dasharray="30 70" stroke-linecap="round" opacity=".45">
+        <animate attributeName="stroke-dashoffset" from="30" to="-70" dur="1.4s" repeatCount="indefinite"/></path>
+      <path d="M70 0A70 20 0 1 1-70 0A70 20 0 1 1 70 0" pathLength="100" stroke-width="3" stroke-dasharray="30 70" stroke-linecap="round" opacity=".45">
+        <animate attributeName="stroke-dashoffset" from="30" to="-70" dur="1.4s" begin="-0.7s" repeatCount="indefinite"/></path>
+      </g>
+      <g>
+        <animateMotion dur="1.4s" repeatCount="indefinite" path="M70 0A70 20 0 1 1-70 0A70 20 0 1 1 70 0"/>
+        <g transform="rotate(14) scale(.55)"><use href="#spear" fill="url(#sg1)"/>
+          <circle class="bite" cx="30" cy="-6" r="16" fill="#fff"/><circle class="bite" cx="36" cy="14" r="13" fill="#fff"/>
+        </g>
+      </g>
+      <g>
+        <animateMotion dur="1.4s" begin="-0.7s" repeatCount="indefinite" path="M70 0A70 20 0 1 1-70 0A70 20 0 1 1 70 0"/>
+        <g transform="rotate(14) scale(.45)"><use href="#spear" fill="url(#sg2)"/></g>
+      </g>
+    </g>
+  </svg>
+  <div class="splash-name">Грушхаб</div>
+  <button class="splash-tap" id="splash-tap" hidden>Нажми, чтобы начать</button>
+</div>
+
+<main class="page">
+  {% if messages %}
+    <div class="toasts">{% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}</div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+{% if tab %}
+<nav class="bottom-nav">
+  <a href="{% url 'lessons:leaders' %}" class="{% if tab == 'leaders' %}active{% endif %}" aria-label="Таблица лидеров">
+    <svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>
+  </a>
+  <a href="{% url 'lessons:matches' %}" class="{% if tab == 'match' %}active{% endif %}" aria-label="Найти пару">
+    <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+  </a>
+  <a href="{% url 'lessons:chats' %}" class="{% if tab == 'chats' %}active{% endif %}" aria-label="Чаты">
+    <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+  </a>
+  <a href="{% url 'lessons:profile' %}" class="{% if tab == 'profile' %}active{% endif %}" aria-label="Профиль">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+  </a>
+</nav>
+{% endif %}
+
+<script src="{% static 'js/splash.js' %}"></script>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js')
+</script>
+</body>
+</html>

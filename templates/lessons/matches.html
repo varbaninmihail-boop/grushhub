@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get" class="card search-card">
+  <h1>Найти пару</h1>
+  <label>С чем нужна помощь:</label>
+  <div class="chips">
+    {% for s in subjects %}<label><input type="checkbox" name="need" value="{{ s }}" {% if s in need %}checked{% endif %}><span>{{ s }}</span></label>{% endfor %}
+  </div>
+  <label>С чем могу помочь:</label>
+  <div class="chips">
+    {% for s in subjects %}<label><input type="checkbox" name="can" value="{{ s }}" {% if s in can %}checked{% endif %}><span>{{ s }}</span></label>{% endfor %}
+  </div>
+  <button class="search-btn" aria-label="Искать"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button>
+</form>
+
+<p class="muted center">Нашли {{ pairs|length }} чел.</p>
+
+{% for p in pairs %}
+  <div class="card">
+    <div class="person">
+      {% include "_avatar.html" with s=p.student %}
+      <div class="info">
+        <b>{{ p.student.name }}</b>
+        <span class="muted">{{ p.student.grade }} класс, {{ p.student.school }}</span>
+      </div>
+      <span class="score">{{ p.score }}</span>
+    </div>
+    <p>{% for t in p.topics %}<b>{{ t.subject }}</b>{% if t.topic %}: {{ t.topic }}{% endif %}<br>{% endfor %}</p>
+    <div>
+      {% if p.mutual %}<span class="badge lime">⇄ обмен: {{ p.mutual|join:", " }}</span>{% endif %}
+      {% if p.student.rating %}<span class="badge">★ {{ p.student.rating }}</span>{% endif %}
+      <span class="badge">{{ p.student.format }}</span>
+      {% for tag, n in p.tags %}<span class="badge">{{ tag }} ×{{ n }}</span>{% endfor %}
+    </div>
+    {% if p.student.available_days %}<p class="muted">{{ p.student.available_days }}</p>{% endif %}
+    {% if p.busy %}
+      <a class="btn gray" href="{% url 'lessons:chat' p.busy %}">Уже есть заявка → в чат</a>
+    {% else %}
+      <a class="btn" href="{% url 'lessons:request' p.student.id %}">Позвать заниматься</a>
+    {% endif %}
+  </div>
+{% empty %}
+  <p class="muted center">Пока никого не нашли. Попробуй другие теги!</p>
+{% endfor %}
+{% endblock %}

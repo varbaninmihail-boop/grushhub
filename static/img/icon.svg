@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- иконка для телефона: фон во весь квадрат, лого в серединке, чтобы не обрезалось на круглых иконках -->
+  <rect width="200" height="200" fill="#EAF8EE"/>
+  <g transform="translate(25 25) scale(.75)">
+  
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F35C"/>
+      <stop offset="1" stop-color="#5BC236"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4FE0B0"/>
+      <stop offset="1" stop-color="#21A038"/>
+    </linearGradient>
+    <symbol id="pear" viewBox="-40 -70 80 125" overflow="visible">
+      <path d="M0-48C-12-48-16-38-16-28C-16-18-36-6-36 18C-36 40-20 52 0 52C20 52 36 40 36 18C36-6 16-18 16-28C16-38 12-48 0-48Z"/>
+      <path d="M0-47Q1-56 5-62" stroke="#0B5D33" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M5-60C10-72 26-74 32-68C26-58 12-56 5-60Z" fill="#0B5D33"/>
+    </symbol>
+  </defs>
+  <use href="#pear" x="38" y="38" width="80" height="125" fill="url(#g1)"/>
+  <use href="#pear" x="92" y="62" width="64" height="100" fill="url(#g2)"/>
+  <!-- не кольцо, а след ветерка: тонкий в начале, толстый посередине, обрывается -->
+  <g transform="translate(100 114) rotate(-14)" fill="#0B5D33">
+    <path d="M-80 -6A82 28 0 0 0 84 -6A82 16 0 0 1-80 -6Z"/>
+  </g>
+</g>
+</svg>
